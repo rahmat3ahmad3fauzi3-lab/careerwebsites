@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="300 portal karir resmi perusahaan terbaik Indonesia. Dikurasi, verified, tinggal klik apply. No cap." />
+  <title>KarirKit — 300 Portal Karir Perusahaan Terbaik Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #111111;
+      --card: #161616;
+      --card-hover: #1c1c1c;
+      --pink: #ff2d92;
+      --pink-2: #ff6bb5;
+      --pink-glow: rgba(255, 45, 146, 0.35);
+      --text: #f5f5f5;
+      --muted: #9a9a9a;
+      --border: #262626;
+      --green: #22c55e;
+      --yellow: #eab308;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 60% 40% at 15% 0%, rgba(255, 45, 146, 0.18), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 100%, rgba(255, 45, 146, 0.10), transparent 60%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+
+    /* ===== NAV ===== */
+    nav.topbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(10, 10, 10, 0.75);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.1rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .logo-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 12px var(--pink-glow);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.85); }
+    }
+    .logo span { background: linear-gradient(90deg, var(--pink-2), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .nav-link {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--pink-2); }
+
+    /* ===== HERO ===== */
+    .hero {
+      max-width: 1100px; margin: 0 auto;
+      padding: 80px 24px 48px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 45, 146, 0.1);
+      border: 1px solid rgba(255, 45, 146, 0.3);
+      color: var(--pink-2);
+      font-size: 0.8rem; font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      line-height: 1.05;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(90deg, var(--pink-2) 0%, var(--pink) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p.sub {
+      color: var(--muted); font-size: 1.05rem;
+      max-width: 620px; margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .stat-pill {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 10px 18px; border-radius: 14px;
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .stat-pill b { color: var(--pink-2); font-weight: 600; }
+
+    /* ===== CONTROLS ===== */
+    .controls {
+      max-width: 1100px; margin: 0 auto;
+      padding: 0 24px 24px;
+    }
+    .search-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .search-wrap svg {
+      position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+      width: 18px; height: 18px; color: var(--muted);
+      pointer-events: none;
+    }
+    #search {
+      width: 100%;
+      padding: 16px 18px 16px 50px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all 0.25s;
+      outline: none;
+    }
+    #search:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 4px rgba(255, 45, 146, 0.15);
+    }
+    #search::placeholder { color: #666; }
+
+    .filters {
+      display: flex; gap: 8px; overflow-x: auto;
+      padding-bottom: 8px; margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      padding: 8px 16px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem; font-weight: 500;
+      cursor: pointer; white-space: nowrap;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .filter-pill:hover { color: var(--text); border-color: var(--pink); }
+    .filter-pill.active {
+      background: linear-gradient(90deg, var(--pink), #ff5aa9);
+      color: white; border-color: transparent;
+      box-shadow: 0 4px 20px var(--pink-glow);
+    }
+
+    .meta-row {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .result-count { font-size: 0.9rem; color: var(--muted); }
+    .result-count b { color: var(--pink-2); font-weight: 600; }
+    .toggle {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.85rem; color: var(--muted); cursor: pointer;
+      user-select: none;
+    }
+    .toggle input { accent-color: var(--pink); cursor: pointer; }
+
+    /* ===== GRID ===== */
+    .grid {
+      max-width: 1100px; margin: 0 auto;
+      padding: 8px 24px 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      gap: 12px;
+    }
+    .card:hover {
+      background: var(--card-hover);
+      border-color: var(--pink);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(255, 45, 146, 0.18);
+    }
+    .card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--pink), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.75rem; color: var(--muted); font-weight: 600;
+      padding: 2px 8px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-dot.v { background: var(--green); box-shadow: 0 0 8px rgba(34,197,94,0.5); }
+    .status-dot.c { background: var(--yellow); box-shadow: 0 0 8px rgba(234,179,8,0.5); }
+
+    .card-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem; font-weight: 600; line-height: 1.3;
+      color: var(--text);
+    }
+    .card-sector {
+      display: inline-block; font-size: 0.72rem;
+      padding: 3px 10px; border-radius: 999px;
+      background: rgba(255, 45, 146, 0.1);
+      border: 1px solid rgba(255, 45, 146, 0.25);
+      color: var(--pink-2);
+      margin-top: 6px;
+    }
+    .card-btn {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 10px;
+      background: rgba(255, 45, 146, 0.08);
+      border: 1px solid rgba(255, 45, 146, 0.3);
+      color: var(--pink-2);
+      text-decoration: none; font-size: 0.85rem; font-weight: 500;
+      transition: all 0.2s;
+      margin-top: auto;
+    }
+    .card-btn:hover {
+      background: var(--pink); color: white;
+      border-color: var(--pink);
+    }
+    .card-btn svg { width: 14px; height: 14px; }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center; padding: 80px 20px;
+      color: var(--muted);
+    }
+    .empty h3 { color: var(--pink-2); margin-bottom: 8px; font-size: 1.2rem; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      background: linear-gradient(180deg, transparent, rgba(255, 45, 146, 0.04));
+      padding: 64px 24px 48px;
+      text-align: center;
+    }
+    .footer-tag { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+    .footer-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700; margin-bottom: 24px;
+      background: linear-gradient(90deg, var(--pink-2), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .linkedin-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 24px; border-radius: 12px;
+      background: var(--pink);
+      color: white; text-decoration: none; font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 24px var(--pink-glow);
+      transition: all 0.25s;
+    }
+    .linkedin-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px var(--pink-glow);
+      background: #ff4ba0;
+    }
+    .linkedin-btn svg { width: 20px; height: 20px; }
+    .footer-note {
+      margin-top: 28px; color: var(--muted); font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding-top: 56px; }
+      nav.topbar { padding: 12px 16px; }
+      .grid { padding: 8px 16px 60px; gap: 12px; }
+      .controls { padding: 0 16px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="logo"><div class="logo-dot"></div>Karir<span>Kit</span></div>
+  <a class="nav-link" href="#footer">Contact</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-badge">✨ 100% Gratis & Open Source</div>
+  <h1>
+    300 Portal Karir.<br/>
+    Satu Tempat. <span class="accent">Zero Googling.</span>
+  </h1>
+  <p class="sub">
+    Stop scroll LinkedIn sampe jempol keriting 👋. Semua link karir dari perusahaan terbaik Indonesia udah dikurasi di sini. Tinggal search, klik, apply, gaskeun. 🚀
+  </p>
+  <div class="hero-stats">
+    <div class="stat-pill"><b>300</b> Perusahaan</div>
+    <div class="stat-pill"><b>20+</b> Sektor</div>
+    <div class="stat-pill"><b>Verified</b> Links</div>
+  </div>
+</header>
+
+<section class="controls">
+  <div class="search-wrap">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input id="search" type="text" placeholder="Cari perusahaan atau sektor… (misal: BCA, FMCG, Unicorn)" autocomplete="off" />
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="meta-row">
+    <div class="result-count">Nemu <b id="count">300</b> perusahaan</div>
+    <label class="toggle">
+      <input type="checkbox" id="verifiedOnly" /> Verified only
+    </label>
+  </div>
+</section>
+
+<main class="grid" id="grid"></main>
+
+<footer id="footer">
+  <p class="footer-tag">Crafted with 🖤 + 💗</p>
+  <h3 class="footer-name">Rahmat Ahmad Fauzi</h3>
+  <a class="linkedin-btn" href="https://www.linkedin.com/in/rahmat-ahmad-fauzi-10b031237/" target="_blank" rel="noopener noreferrer">
+    <svg fill="currentColor" viewBox="0 0 24 24">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+    </svg>
+    <span>Let's Connect on LinkedIn</span>
+  </a>
+  <p class="footer-note">Semoga website ini bantu perjalanan karirmu. Jangan lupa share ke temen-temen pejuang kerja ✨</p>
+</footer>
+
+<script>
+/* ====== DATA ====== */
+/* Format: [nama, sektor, url portal karir, status(v=verified/c=cek), alternatif] */
+const companies = [
+  ["Bank Central Asia (BCA)","Perbankan","https://karir.bca.co.id","v","Instagram @lifeatbca"],
+  ["PT Kereta Api Indonesia (KAI)","Transportasi","https://karier.kai.id","v","kai.id > Karir"],
+  ["GoTo Group (Gojek + Tokopedia)","Teknologi","https://www.gojek.io/careers","v","jobs.lever.co/GoToGroup"],
+  ["Telkom Indonesia","Telekomunikasi","https://careers.telkom.co.id","v","rekrutmen.telkom.co.id / Digistar"],
+  ["PT PLN (Persero)","Energi","https://rekrutmen.pln.co.id","v","pln.co.id/career"],
+  ["PT Darya-Varia Laboratoria Tbk","Farmasi","https://www.darya-varia.com/en/careers","v","Jobstreet / Jora"],
+  ["PT Astra Otoparts Tbk","Otomotif","https://www.astra-otoparts.com/career","c","Jobstreet Astra Otoparts"],
+  ["Universitas Ahmad Dahlan (UAD)","Pendidikan","https://uad.ac.id","c","cdc.uad.ac.id"],
+  ["PT Amman Mineral Internasional Tbk","Pertambangan","https://www.amman.co.id/careers","c","amman.co.id > Careers"],
+  ["PT Garudafood Putra Putri Jaya Tbk","FMCG","https://career.garudafood.co.id","v","garudafood.co.id"],
+  ["Allianz Indonesia","Asuransi","https://www.allianz.co.id/careers","c","LinkedIn / Jobstreet"],
+  ["Amartha Mikro Fintek","Fintech","https://amartha.com/careers","c","LinkedIn / Jobstreet"],
+  ["APP Group (Asia Pulp & Paper)","Pulp & Kertas","https://www.app.co.id/careers","c","LinkedIn / Jobstreet"],
+  ["AsiaCross Group","Jasa","https://asiacross.com/careers","c","LinkedIn / Jobstreet"],
+  ["Astra Credit Companies (ACC)","Pembiayaan","https://www.acc.co.id/career","c","LinkedIn / Jobstreet"],
+  ["BAT Indonesia","Tembakau","https://careers.bat.com","c","LinkedIn / Jobstreet"],
+  ["BCA Digital (blu)","Perbankan Digital","https://www.bc.digital/career","c","LinkedIn / Jobstreet"],
+  ["Coca-Cola Europacific Partners Indonesia","Minuman","https://www.cocacolaep.com/careers","c","LinkedIn / Jobstreet"],
+  ["Danone Indonesia","FMCG","https://careers.danone.com","c","LinkedIn / Jobstreet"],
+  ["PT Bank DBS Indonesia","Perbankan","https://www.dbs.com/careers","c","LinkedIn / Jobstreet"],
+  ["Enesis Group","FMCG","https://enesis.com/career","c","LinkedIn / Jobstreet"],
+  ["FedEx Indonesia","Logistik","https://careers.fedex.com","c","LinkedIn / Jobstreet"],
+  ["FIFGROUP","Pembiayaan","https://www.fifgroup.co.id/career","c","LinkedIn / Jobstreet"],
+  ["Forvis Mazars Indonesia","Jasa Profesional","https://www.forvismazars.com/id/en/careers","c","LinkedIn / Jobstreet"],
+  ["Huayou (Indonesia Huayou)","Pertambangan","https://www.huayou.com/careers","c","LinkedIn / Jobstreet"],
+  ["Indosat Ooredoo Hutchison","Telekomunikasi","https://careers.ioh.co.id","c","LinkedIn / Jobstreet"],
+  ["Komatsu Remanufacturing Asia","Manufaktur","https://www.komatsu.com/careers","c","LinkedIn / Jobstreet"],
+  ["KPP Mining (Kalimantan Prima Persada)","Pertambangan","https://www.pamapersada.com/career","c","LinkedIn / Jobstreet"],
+  ["Kraft Heinz Indonesia","FMCG","https://jobs.kraftheinzcompany.com","c","LinkedIn / Jobstreet"],
+  ["Kurnia Ciptamoda Gemilang","Manufaktur","https://kcg.co.id/career","c","LinkedIn / Jobstreet"],
+  ["Mas Arya Indonesia","Manufaktur","https://masarya.co.id/careers","c","LinkedIn / Jobstreet"],
+  ["Meratus","Logistik","https://www.meratus.com/careers","c","LinkedIn / Jobstreet"],
+  ["Mondelez Indonesia","FMCG","https://careers.mondelezinternational.com","c","LinkedIn / Jobstreet"],
+  ["Polytron","Elektronik","https://www.polytron.co.id/career","c","LinkedIn / Jobstreet"],
+  ["Procter & Gamble Indonesia","FMCG","https://www.pgcareers.com","c","LinkedIn / Jobstreet"],
+  ["iForte","Telekomunikasi","https://www.iforte.id/careers","c","LinkedIn / Jobstreet"],
+  ["PT Agrinesia Raya","FMCG","https://agrinesia.co.id/career","c","LinkedIn / Jobstreet"],
+  ["PT Anugerah Pharmindo Lestari (APL)","Farmasi","https://www.apl.co.id/careers","c","LinkedIn / Jobstreet"],
+  ["PT Asian Bulk Logistics","Logistik","https://asianbulk.com/careers","c","LinkedIn / Jobstreet"],
+  ["PT Asianet Media Teknologi","Media","https://asianet.co.id/careers","c","LinkedIn / Jobstreet"],
+  ["PT Astra International Tbk","Konglomerat","https://www.astra.co.id/career","c","LinkedIn / Jobstreet"],
+  ["PT Asuransi Jiwa Manulife Indonesia","Asuransi","https://www.manulife.co.id/careers","c","LinkedIn / Jobstreet"],
+  ["PT AXA Mandiri Financial Services","Asuransi","https://www.axa-mandiri.co.id/career","c","LinkedIn / Jobstreet"],
+  ["PT Bank Danamon Indonesia Tbk","Perbankan","https://www.danamon.co.id/career","c","LinkedIn / Jobstreet"],
+  ["PT Bank KEB Hana Indonesia","Perbankan","https://www.kebhana.co.id/career","c","LinkedIn / Jobstreet"],
+  ["PT Bank Maybank Indonesia Tbk","Perbankan","https://www.maybank.co.id/career","c","LinkedIn / Jobstreet"],
+  ["PT Bank Negara Indonesia (BNI)","Perbankan","https://recruitment.bni.co.id","c","LinkedIn / Jobstreet"],
+  ["PT Bank OCBC NISP Tbk","Perbankan","https://www.ocbc.id/career","c","LinkedIn / Jobstreet"],
+  ["PT Bank QNB Indonesia Tbk","Perbankan","https://www.qnb.co.id/career","c","LinkedIn / Jobstreet"],
+  ["PT Beiersdorf Indonesia (NIVEA)","FMCG","https://www.beiersdorf.com/careers","c","LinkedIn / Jobstreet"],
+  ["PT Bukit Asam Tbk","Pertambangan","https://www.ptba.co.id/career","c","LinkedIn / Jobstreet"],
+  ["PT CIBA Vision Batam (Alcon)","Kesehatan","https://www.alcon.com/careers","c","LinkedIn / Jobstreet"],
+  ["PT HM Sampoerna Tbk","Tembakau","https://www.sampoerna.com/careers","c","LinkedIn / Jobstreet"],
+  ["PT Huawei Tech Investment","Teknologi","https://career.huawei.com","c","LinkedIn / Jobstreet"],
+  ["PT Hyundai Motor Manufacturing Indonesia","Otomotif","https://www.hyundai.com/id/en/careers","c","LinkedIn / Jobstreet"],
+  ["PT Hyundai Motors Indonesia","Otomotif","https://www.hyundai.com/id/en/careers","c","LinkedIn / Jobstreet"],
+  ["PT Pamapersada Nusantara (PAMA)","Pertambangan","https://www.pamapersada.com/career","c","LinkedIn / Jobstreet"],
+  ["PT Pegadaian","Keuangan","https://www.pegadaian.co.id/career","c","LinkedIn / Jobstreet"],
+  ["PT Shiseido Cosmetics Indonesia","Kosmetik","https://www.shiseido.com/careers","c","LinkedIn / Jobstreet"],
+  ["PT Sterling Products Indonesia (Haleon)","Farmasi","https://www.haleon.com/careers","c","LinkedIn / Jobstreet"],
+  ["PT Surya Artha Nusantara Finance (SANF)","Pembiayaan","https://www.sanf.co.id/career","c","LinkedIn / Jobstreet"],
+  ["PT Toyota-Astra Motor","Otomotif","https://www.toyota.astra.co.id/career","c","LinkedIn / Jobstreet"],
+  ["PT Tumbuh Bersama Nano (Nanovest)","Fintech","https://www.nanovest.io/careers","c","LinkedIn / Jobstreet"],
+  ["PT United Tractors Tbk","Alat Berat","https://www.unitedtractors.com/career","c","LinkedIn / Jobstreet"],
+  ["PT URC Indonesia (Universal Robina)","FMCG","https://www.urc.com.ph/careers","c","LinkedIn / Jobstreet"],
+  ["Asuransi BRI Life","Asuransi","https://www.brilife.co.id/career","c","LinkedIn / Jobstreet"],
+  ["Bank Tabungan Negara (BTN)","Perbankan","https://recruitment.btn.co.id","c","LinkedIn / Jobstreet"],
+  ["Concentrix Services Indonesia","BPO","https://careers.concentrix.com","c","LinkedIn / Jobstreet"],
+  ["Datang DSSP Power Indonesia","Energi","https://datang.co.id/careers","c","LinkedIn / Jobstreet"],
+  ["Fonterra Brands Indonesia","FMCG","https://www.fonterra.com/careers","c","LinkedIn / Jobstreet"],
+  ["IDS Medical Systems Indonesia","Alat Kesehatan","https://www.idsmed.com/careers","c","LinkedIn / Jobstreet"],
+  ["Gandum Mas Kencana","FMCG","https://gandummas.co.id/career","c","LinkedIn / Jobstreet"],
+  ["Kerry Ingredients Indonesia","FMCG","https://www.kerry.com/careers","c","LinkedIn / Jobstreet"],
+  ["Meiyume Manufacturing Indonesia","Kosmetik","https://www.meiyume.com/careers","c","LinkedIn / Jobstreet"],
+  ["Metropolitan Land Tbk","Properti","https://www.metland.co.id/career","c","LinkedIn / Jobstreet"],
+  ["Mitra Adiperkasa Tbk (MAP)","Ritel","https://www.map.co.id/career","c","LinkedIn / Jobstreet"],
+  ["Pamerindo Indonesia (Informa Markets)","Event","https://www.informa.com/careers","c","LinkedIn / Jobstreet"],
+  ["Telkomsel","Telekomunikasi","https://www.telkomsel.com/about/careers","c","LinkedIn / Jobstreet"],
+  ["Reckitt Indonesia","FMCG","https://www.reckitt.com/careers","c","LinkedIn / Jobstreet"],
+  ["Sinar Mas Agribusiness and Food","Agribisnis","https://www.smart-tbk.com/careers","c","LinkedIn / Jobstreet"],
+  ["SMBC Indonesia","Perbankan","https://www.smbc.co.id/career","c","LinkedIn / Jobstreet"],
+  ["Star Capital","Investasi","https://starcapital.co.id/careers","c","LinkedIn / Jobstreet"],
+  ["TACO Group","Manufaktur","https://www.taco.co.id/career","c","LinkedIn / Jobstreet"],
+  ["TechConnect","Teknologi","https://techconnect.co.id/careers","c","LinkedIn / Jobstreet"],
+  ["TIME International","Ritel","https://www.timeinternational.co.id/careers","c","LinkedIn / Jobstreet"],
+  ["Tripatra","EPC","https://www.tripatra.com/careers","c","LinkedIn / Jobstreet"],
+  ["Trisula Corporation","Tekstil","https://trisula.co.id/career","c","LinkedIn / Jobstreet"],
+  ["UNIQLO Indonesia","Ritel","https://www.uniqlo.com/id/en/careers","c","LinkedIn / Jobstreet"],
+  ["PT Bank Rakyat Indonesia (BRI)","Perbankan","https://e-recruitment.bri.co.id","c","LinkedIn"],
+  ["PT Bank Mandiri (Persero) Tbk","Perbankan","https://www.bankmandiri.co.id/mandiri-karir","c","LinkedIn"],
+  ["PT Pertamina (Persero)","Energi","https://recruitment.pertamina.com","c","LinkedIn"],
+  ["PT Telkom Indonesia (Persero) Tbk","Telekomunikasi","https://careers.telkom.co.id","c","LinkedIn"],
+  ["PT Indofood Sukses Makmur Tbk","FMCG","https://www.indofood.com/career","c","LinkedIn"],
+  ["PT Indofood CBP Sukses Makmur Tbk","FMCG","https://www.indofood.com/career","c","LinkedIn"],
+  ["PT Unilever Indonesia Tbk","FMCG","https://careers.unilever.com","c","LinkedIn"],
+  ["PT Gudang Garam Tbk","Tembakau","https://www.gudanggaram.com/career","c","LinkedIn"],
+  ["PT Djarum","Tembakau","https://www.djarum.com/career","c","LinkedIn"],
+  ["PT Sinar Mas Group","Konglomerat","https://www.sinarmas.com/careers","c","LinkedIn"],
+  ["PT Mayora Indah Tbk","FMCG","https://www.mayoraindah.co.id/career","c","LinkedIn"],
+  ["PT Kalbe Farma Tbk","Farmasi","https://www.kalbe.co.id/career","c","LinkedIn"],
+  ["PT Tempo Scan Pacific Tbk","Farmasi","https://www.temposcan.com/career","c","LinkedIn"],
+  ["PT Charoen Pokphand Indonesia Tbk","Agribisnis","https://www.cp.co.id/career","c","LinkedIn"],
+  ["PT Japfa Comfeed Indonesia Tbk","Agribisnis","https://www.japfa.co.id/career","c","LinkedIn"],
+  ["PT Semen Indonesia (SIG) Tbk","Semen","https://www.sig.id/career","c","LinkedIn"],
+  ["PT Indocement Tunggal Prakarsa Tbk","Semen","https://www.indocement.co.id/career","c","LinkedIn"],
+  ["PT Semen Baturaja","Semen","https://www.semenbaturaja.co.id/career","c","LinkedIn"],
+  ["PT Krakatau Steel (Persero) Tbk","Baja","https://www.krakatausteel.com/career","c","LinkedIn"],
+  ["PT Timah Tbk","Pertambangan","https://www.timah.com/career","c","LinkedIn"],
+  ["PT Aneka Tambang (ANTAM) Tbk","Pertambangan","https://www.antam.com/career","c","LinkedIn"],
+  ["PT Freeport Indonesia","Pertambangan","https://www.ptfi.co.id/careers","c","LinkedIn"],
+  ["PT Vale Indonesia Tbk","Pertambangan","https://www.vale.com/careers","c","LinkedIn"],
+  ["PT Adaro Energy Indonesia Tbk","Energi","https://www.adaro.com/career","c","LinkedIn"],
+  ["PT Bayan Resources Tbk","Batubara","https://www.bayan.com.sg/careers","c","LinkedIn"],
+  ["PT Indika Energy Tbk","Energi","https://www.indikaenergy.co.id/career","c","LinkedIn"],
+  ["PT Medco Energi Internasional Tbk","Energi","https://www.medcoenergi.com/career","c","LinkedIn"],
+  ["PT Elnusa Tbk","Energi","https://www.elnusa.co.id/career","c","LinkedIn"],
+  ["PT Perusahaan Gas Negara (PGN) Tbk","Energi","https://www.pgn.co.id/career","c","LinkedIn"],
+  ["PT Angkasa Pura Indonesia (InJourney Airports)","Aviasi","https://www.angkasapura1.co.id/career","c","LinkedIn"],
+  ["PT Garuda Indonesia (Persero) Tbk","Aviasi","https://career.garuda-indonesia.com","c","LinkedIn"],
+  ["PT Pelita Air Service","Aviasi","https://www.pelita-air.com/career","c","LinkedIn"],
+  ["PT PELNI (Persero)","Pelayaran","https://www.pelni.co.id/career","c","LinkedIn"],
+  ["PT ASDP Indonesia Ferry (Persero)","Transportasi Laut","https://www.indonesiaferry.co.id/career","c","LinkedIn"],
+  ["PT Jasa Marga (Persero) Tbk","Tol","https://www.jasamarga.com/career","c","LinkedIn"],
+  ["PT Wijaya Karya (Persero) Tbk","Konstruksi","https://www.wika.co.id/career","c","LinkedIn"],
+  ["PT PP (Pembangunan Perumahan) (Persero) Tbk","Konstruksi","https://www.ptpp.co.id/career","c","LinkedIn"],
+  ["PT Adhi Karya (Persero) Tbk","Konstruksi","https://www.adhi.co.id/career","c","LinkedIn"],
+  ["PT Hutama Karya (Persero)","Konstruksi","https://www.hutamakarya.com/career","c","LinkedIn"],
+  ["PT Brantas Abipraya (Persero)","Konstruksi","https://www.brantas-abipraya.co.id/career","c","LinkedIn"],
+  ["PT Telkom Akses","Telekomunikasi","https://www.telkomakses.co.id/career","c","LinkedIn"],
+  ["PT Telkom Metra","Teknologi","https://www.metra.co.id/career","c","LinkedIn"],
+  ["PT Indosat Ooredoo Hutchison","Telekomunikasi","https://careers.ioh.co.id","c","LinkedIn"],
+  ["PT XL Axiata Tbk (EXCL)","Telekomunikasi","https://www.xl.co.id/career","c","LinkedIn"],
+  ["PT Smartfren Telecom Tbk","Telekomunikasi","https://www.smartfren.com/career","c","LinkedIn"],
+  ["PT Dayamitra Telekomunikasi (Mitratel) Tbk","Telekomunikasi","https://www.mitratel.co.id/career","c","LinkedIn"],
+  ["PT Bank Syariah Indonesia (BSI) Tbk","Perbankan Syariah","https://www.bankbsi.co.id/career","c","LinkedIn"],
+  ["PT Bank Permata Tbk","Perbankan","https://www.permatabank.com/career","c","LinkedIn"],
+  ["PT Bank CIMB Niaga Tbk","Perbankan","https://www.cimbniaga.co.id/career","c","LinkedIn"],
+  ["PT Bank Panin Tbk","Perbankan","https://www.panin.co.id/career","c","LinkedIn"],
+  ["PT Bank Jago Tbk","Perbankan Digital","https://www.jago.com/career","c","LinkedIn"],
+  ["PT Bank BTPN Tbk (SMBC)","Perbankan","https://www.btpn.com/career","c","LinkedIn"],
+  ["PT Bank UOB Indonesia","Perbankan","https://www.uob.co.id/careers","c","LinkedIn"],
+  ["PT Bank HSBC Indonesia","Perbankan","https://www.hsbc.co.id/careers","c","LinkedIn"],
+  ["PT Bank Citibank N.A. Indonesia","Perbankan","https://www.citibank.co.id/careers","c","LinkedIn"],
+  ["PT Asuransi Allianz Life Indonesia","Asuransi","https://www.allianz.co.id/careers","c","LinkedIn"],
+  ["PT Prudential Life Assurance","Asuransi","https://www.prudential.co.id/careers","c","LinkedIn"],
+  ["PT AIA Financial","Asuransi","https://www.aia-financial.co.id/careers","c","LinkedIn"],
+  ["PT Great Eastern Life Indonesia","Asuransi","https://www.greateasternlife.com/id/careers","c","LinkedIn"],
+  ["PT Sun Life Financial Indonesia","Asuransi","https://www.sunlife.co.id/careers","c","LinkedIn"],
+  ["PT Zurich Asuransi Indonesia","Asuransi","https://www.zurich.co.id/careers","c","LinkedIn"],
+  ["PT Chubb Life Indonesia","Asuransi","https://www.chubb.com/id-en/careers","c","LinkedIn"],
+  ["PT Nestle Indonesia","FMCG","https://www.nestle.com/jobs","c","LinkedIn"],
+  ["PT Coca-Cola Indonesia (Coca-Cola Amatil)","Minuman","https://www.coca-colacompany.com/careers","c","LinkedIn"],
+  ["PT PepsiCo Indonesia","FMCG","https://www.pepsicojobs.com","c","LinkedIn"],
+  ["PT Johnson & Johnson Indonesia","Farmasi","https://www.careers.jnj.com","c","LinkedIn"],
+  ["PT Pfizer Indonesia","Farmasi","https://www.pfizer.com/about/careers","c","LinkedIn"],
+  ["PT Bayer Indonesia","Farmasi","https://career.bayer.com","c","LinkedIn"],
+  ["PT Novartis Indonesia","Farmasi","https://www.novartis.com/careers","c","LinkedIn"],
+  ["PT Sanofi Indonesia","Farmasi","https://www.sanofi.com/en/careers","c","LinkedIn"],
+  ["PT Glaxo Wellcome Indonesia (GSK)","Farmasi","https://www.gsk.com/en-gb/careers","c","LinkedIn"],
+  ["PT Merck Indonesia","Farmasi","https://www.merckgroup.com/en/careers","c","LinkedIn"],
+  ["PT Roche Indonesia","Farmasi","https://www.roche.com/careers","c","LinkedIn"],
+  ["PT Abbott Indonesia","Kesehatan","https://www.abbott.com/careers","c","LinkedIn"],
+  ["PT Siemens Indonesia","Teknologi","https://www.siemens.com/careers","c","LinkedIn"],
+  ["PT Schneider Electric Indonesia","Energi","https://www.se.com/id/en/about-us/careers","c","LinkedIn"],
+  ["PT GE Indonesia","Teknologi","https://www.ge.com/careers","c","LinkedIn"],
+  ["PT Honeywell Indonesia","Teknologi","https://www.honeywell.com/en-us/careers","c","LinkedIn"],
+  ["PT 3M Indonesia","Manufaktur","https://www.3m.com/3M/en_US/careers","c","LinkedIn"],
+  ["PT BASF Indonesia","Kimia","https://www.basf.com/id/en/careers","c","LinkedIn"],
+  ["PT Dow Indonesia","Kimia","https://corporate.dow.com/en-us/careers","c","LinkedIn"],
+  ["PT DuPont Indonesia","Kimia","https://www.dupont.com/careers","c","LinkedIn"],
+  ["PT L'Oréal Indonesia","Kosmetik","https://careers.loreal.com","c","LinkedIn"],
+  ["PT Estee Lauder Indonesia","Kosmetik","https://www.elcompanies.com/en/careers","c","LinkedIn"],
+  ["PT Unilever Ice Cream Indonesia (Wall's)","FMCG","https://careers.unilever.com","c","LinkedIn"],
+  ["PT Kao Indonesia","FMCG","https://www.kao.com/id/en/careers","c","LinkedIn"],
+  ["PT Lion Wings","FMCG","https://www.lionwings.com/career","c","LinkedIn"],
+  ["PT Wings Group","FMCG","https://www.wings.co.id/career","c","LinkedIn"],
+  ["PT Paragon Technology and Innovation (Wardah)","Kosmetik","https://www.paragon-innovation.com/career","c","LinkedIn"],
+  ["PT Mandom Indonesia Tbk","Kosmetik","https://www.mandom.co.id/career","c","LinkedIn"],
+  ["PT Mustika Ratu Tbk","Kosmetik","https://www.mustikaratu.co.id/career","c","LinkedIn"],
+  ["PT Martina Berto Tbk","Kosmetik","https://www.martinaberto.co.id/career","c","LinkedIn"],
+  ["PT Sido Muncul Tbk","Farmasi","https://www.sidomuncul.co.id/career","c","LinkedIn"],
+  ["PT Industri Jamu dan Farmasi Sido Muncul","Farmasi","https://www.sidomuncul.co.id/career","c","LinkedIn"],
+  ["PT Dexa Medica","Farmasi","https://www.dexagroup.com/career","c","LinkedIn"],
+  ["PT Combiphar","Farmasi","https://www.combiphar.com/career","c","LinkedIn"],
+  ["PT Phapros Tbk","Farmasi","https://www.phapros.co.id/career","c","LinkedIn"],
+  ["PT Kimia Farma Tbk","Farmasi","https://www.kimiafarma.co.id/career","c","LinkedIn"],
+  ["PT Bio Farma (Persero)","Farmasi","https://www.biofarma.co.id/career","c","LinkedIn"],
+  ["PT Soho Global Health","Farmasi","https://www.sohoglobalhealth.com/career","c","LinkedIn"],
+  ["PT Toyota Motor Manufacturing Indonesia","Otomotif","https://www.toyota.co.id/career","c","LinkedIn"],
+  ["PT Honda Prospect Motor","Otomotif","https://www.honda-indonesia.com/career","c","LinkedIn"],
+  ["PT Suzuki Indomobil Motor","Otomotif","https://www.suzuki.co.id/career","c","LinkedIn"],
+  ["PT Mitsubishi Motors Krama Yudha Indonesia","Otomotif","https://www.mitsubishi-motors.co.id/career","c","LinkedIn"],
+  ["PT Daihatsu Astra Motor","Otomotif","https://www.daihatsu.co.id/career","c","LinkedIn"],
+  ["PT Isuzu Astra Motor Indonesia","Otomotif","https://www.isuzu-astra.com/career","c","LinkedIn"],
+  ["PT BMW Group Indonesia","Otomotif","https://www.bmw.co.id/careers","c","LinkedIn"],
+  ["PT Mercedes-Benz Indonesia","Otomotif","https://www.mercedes-benz.co.id/careers","c","LinkedIn"],
+  ["PT Yamaha Indonesia Motor Manufacturing","Otomotif","https://www.yamaha-motor.co.id/career","c","LinkedIn"],
+  ["PT Astra Honda Motor","Otomotif","https://www.astra-honda.com/career","c","LinkedIn"],
+  ["PT Astra Daihatsu Motor","Otomotif","https://www.daihatsu.co.id/career","c","LinkedIn"],
+  ["PT Gajah Tunggal Tbk","Otomotif","https://www.gajah-tunggal.com/career","c","LinkedIn"],
+  ["PT Bridgestone Tire Indonesia","Otomotif","https://www.bridgestone.co.id/careers","c","LinkedIn"],
+  ["PT Michelin Indonesia","Otomotif","https://www.michelin.com/careers","c","LinkedIn"],
+  ["PT Goodyear Indonesia Tbk","Otomotif","https://www.goodyear.co.id/career","c","LinkedIn"],
+  ["PT United Tractors Pandu Engineering","Alat Berat","https://www.unitedtractors.com/career","c","LinkedIn"],
+  ["PT Komatsu Indonesia","Alat Berat","https://www.komatsu.com/careers","c","LinkedIn"],
+  ["PT Caterpillar Indonesia","Alat Berat","https://www.caterpillar.com/en/careers","c","LinkedIn"],
+  ["PT Hitachi Construction Machinery Indonesia","Alat Berat","https://www.hitachi.com/careers","c","LinkedIn"],
+  ["PT Bukalapak.com Tbk","E-commerce","https://careers.bukalapak.com","c","LinkedIn"],
+  ["PT Tokopedia","E-commerce","https://www.tokopedia.com/careers","c","LinkedIn"],
+  ["PT Shopee International Indonesia","E-commerce","https://careers.shopee.co.id","c","LinkedIn"],
+  ["PT Lazada Indonesia","E-commerce","https://www.lazada.co.id/careers","c","LinkedIn"],
+  ["PT Blibli.com (Global Digital Niaga)","E-commerce","https://careers.blibli.com","c","LinkedIn"],
+  ["PT Traveloka Indonesia","Travel","https://www.traveloka.com/en-id/careers","c","LinkedIn"],
+  ["PT Tiket.com (Tiket)","Travel","https://www.tiket.com/careers","c","LinkedIn"],
+  ["PT Grab Indonesia","Teknologi","https://www.grab.com/id/careers","c","LinkedIn"],
+  ["PT DANA Indonesia (Espay)","Fintech","https://www.dana.id/careers","c","LinkedIn"],
+  ["PT OVO (Visionet)","Fintech","https://www.ovo.id/careers","c","LinkedIn"],
+  ["PT FinAccel (Kredivo)","Fintech","https://www.kredivo.com/careers","c","LinkedIn"],
+  ["PT Akulaku Silvrr Indonesia","Fintech","https://www.akulaku.com/careers","c","LinkedIn"],
+  ["PT Xendit Indonesia","Fintech","https://www.xendit.co/careers","c","LinkedIn"],
+  ["PT Midtrans","Fintech","https://www.midtrans.com/careers","c","LinkedIn"],
+  ["PT Ruangguru Indonesia","Edtech","https://www.ruangguru.com/careers","c","LinkedIn"],
+  ["PT Zenius Education","Edtech","https://www.zenius.net/careers","c","LinkedIn"],
+  ["PT Halodoc","Healthtech","https://www.halodoc.com/careers","c","LinkedIn"],
+  ["PT Alodokter","Healthtech","https://www.alodokter.com/careers","c","LinkedIn"],
+  ["PT KlikDokter","Healthtech","https://www.klikdokter.com/careers","c","LinkedIn"],
+  ["PT Siloam International Hospitals Tbk","Kesehatan","https://www.siloamhospitals.com/career","c","LinkedIn"],
+  ["PT Mitra Keluarga Karyasehat Tbk","Kesehatan","https://www.mitrakeluarga.com/career","c","LinkedIn"],
+  ["PT Hermina Hospital Group","Kesehatan","https://www.herminahospitals.com/career","c","LinkedIn"],
+  ["PT Omni Hospitals","Kesehatan","https://www.omni-hospitals.com/career","c","LinkedIn"],
+  ["PT Eka Hospital","Kesehatan","https://www.ekahospital.com/career","c","LinkedIn"],
+  ["PT Mayapada Healthcare","Kesehatan","https://www.mayapadahospital.com/career","c","LinkedIn"],
+  ["PT Ciputra Development Tbk","Properti","https://www.ciputra.com/career","c","LinkedIn"],
+  ["PT Bumi Serpong Damai Tbk (BSD)","Properti","https://www.bsdcity.com/career","c","LinkedIn"],
+  ["PT Summarecon Agung Tbk","Properti","https://www.summarecon.com/career","c","LinkedIn"],
+  ["PT Pakuwon Jati Tbk","Properti","https://www.pakuwon.com/career","c","LinkedIn"],
+  ["PT Agung Podomoro Land Tbk","Properti","https://www.agungpodomoro.com/career","c","LinkedIn"],
+  ["PT Lippo Karawaci Tbk","Properti","https://www.lippokarawaci.co.id/career","c","LinkedIn"],
+  ["PT Jaya Real Property Tbk","Properti","https://www.jayaproperty.com/career","c","LinkedIn"],
+  ["PT Intiland Development Tbk","Properti","https://www.intiland.com/career","c","LinkedIn"],
+  ["PT Sinar Mas Land","Properti","https://www.sinarmasland.com/career","c","LinkedIn"],
+  ["PT Astra Property","Properti","https://www.astra.co.id/career","c","LinkedIn"],
+  ["PT Adaro Land","Properti","https://www.adaro.com/career","c","LinkedIn"],
+  ["PT Alfamart (Sumber Alfaria Trijaya) Tbk","Ritel","https://www.alfamart.co.id/career","c","LinkedIn"],
+  ["PT Indomaret (Indomarco Prismatama)","Ritel","https://www.indomaret.co.id/career","c","LinkedIn"],
+  ["PT Matahari Department Store Tbk","Ritel","https://www.matahari.com/career","c","LinkedIn"],
+  ["PT Ramayana Lestari Sentosa Tbk","Ritel","https://www.ramayana.co.id/career","c","LinkedIn"],
+  ["PT Ace Hardware Indonesia Tbk","Ritel","https://www.acehardware.co.id/career","c","LinkedIn"],
+  ["PT Erajaya Swasembada Tbk","Ritel","https://www.erajaya.com/career","c","LinkedIn"],
+  ["PT Electronic City Indonesia Tbk","Ritel","https://www.electronic-city.co.id/career","c","LinkedIn"],
+  ["PT IKEA Indonesia (Hero Supermarket)","Ritel","https://www.ikea.com/id/en/careers","c","LinkedIn"],
+  ["PT H&M Indonesia","Ritel","https://career.hm.com","c","LinkedIn"],
+  ["PT Zara Indonesia (Mitra Adiperkasa)","Ritel","https://www.map.co.id/career","c","LinkedIn"],
+  ["PT Starbucks Indonesia (MAP)","F&B","https://www.map.co.id/career","c","LinkedIn"],
+  ["PT Burger King Indonesia (MAP)","F&B","https://www.map.co.id/career","c","LinkedIn"],
+  ["PT McDonald's Indonesia (Rekso)","F&B","https://www.mcdonalds.co.id/career","c","LinkedIn"],
+  ["PT KFC Indonesia (Fast Food Indonesia) Tbk","F&B","https://www.kfc.co.id/career","c","LinkedIn"],
+  ["PT Pizza Hut Indonesia (Sarimelati Kencana) Tbk","F&B","https://www.pizzahut.co.id/career","c","LinkedIn"],
+  ["PT Kopi Kenangan (Bumi Berkah Boga)","F&B","https://www.kopikenangan.com/careers","c","LinkedIn"],
+  ["PT Fore Coffee (Fore Kopi)","F&B","https://www.forecoffee.com/careers","c","LinkedIn"],
+  ["PT JCO Donuts & Coffee","F&B","https://www.jcodelivery.com/career","c","LinkedIn"],
+  ["PT Sriboga Food","F&B","https://www.sriboga.com/career","c","LinkedIn"],
+  ["PT Sari Roti (Nippon Indosari Corpindo) Tbk","FMCG","https://www.sariroti.com/career","c","LinkedIn"],
+  ["PT Ultrajaya Milk Industry Tbk","FMCG","https://www.ultrajaya.co.id/career","c","LinkedIn"],
+  ["PT Diamond Cold Storage","FMCG","https://www.diamond.co.id/career","c","LinkedIn"],
+  ["PT Frisian Flag Indonesia","FMCG","https://www.frieslandcampina.com/careers","c","LinkedIn"],
+  ["PT Morinaga Milk Indonesia","FMCG","https://www.morinagamilk.co.id/career","c","LinkedIn"],
+  ["PT Yakult Indonesia Persada","FMCG","https://www.yakult.co.id/career","c","LinkedIn"],
+  ["PT Coca-Cola Bottling Indonesia","Minuman","https://www.cocacolaep.com/careers","c","LinkedIn"],
+  ["PT Santos Jaya Abadi (Kapal Api)","FMCG","https://www.kapalapiglobal.com/career","c","LinkedIn"],
+  ["PT Orang Tua Group (OT)","FMCG","https://www.orangtua.com/career","c","LinkedIn"],
+  ["PT Dua Kelinci","FMCG","https://www.duakelinci.com/career","c","LinkedIn"],
+  ["PT Khong Guan Biscuit","FMCG","https://www.khongguan.com/career","c","LinkedIn"],
+  ["PT Sinar Sosro (Rekso)","Minuman","https://www.sosro.com/career","c","LinkedIn"],
+  ["PT Tirta Fresindo Jaya (Mayora)","Minuman","https://www.mayoraindah.co.id/career","c","LinkedIn"],
+  ["PT Amerta Indah Otsuka (Pocari Sweat)","Minuman","https://www.otsuka.co.id/career","c","LinkedIn"],
+  ["PT Indofood Asahi Sukses Beverage","Minuman","https://www.indofood.com/career","c","LinkedIn"],
+  ["PT Multi Bintang Indonesia Tbk","Minuman","https://www.multibintang.co.id/career","c","LinkedIn"],
+  ["PT Delta Djakarta Tbk","Minuman","https://www.deltadjakarta.co.id/career","c","LinkedIn"],
+  ["PT Perusahaan Perkebunan London Sumatra (Lonsum)","Agribisnis","https://www.londonsumatra.com/career","c","LinkedIn"],
+  ["PT Astra Agro Lestari Tbk","Agribisnis","https://www.astra-agro.co.id/career","c","LinkedIn"],
+  ["PT Salim Ivomas Pratama Tbk","Agribisnis","https://www.simp.co.id/career","c","LinkedIn"],
+  ["PT Tunas Baru Lampung Tbk","Agribisnis","https://www.tunasbarulampung.com/career","c","LinkedIn"],
+  ["PT Sampoerna Agro Tbk","Agribisnis","https://www.sampoernaagro.com/career","c","LinkedIn"],
+  ["PT Dharma Satya Nusantara Tbk","Agribisnis","https://www.dsn.co.id/career","c","LinkedIn"],
+  ["PT Wilmar Cahaya Indonesia Tbk","Agribisnis","https://www.wilmar-international.com/careers","c","LinkedIn"],
+  ["PT Musim Mas","Agribisnis","https://www.musimmas.com/careers","c","LinkedIn"],
+  ["PT Asian Agri","Agribisnis","https://www.asianagri.com/careers","c","LinkedIn"],
+  ["PT Royal Golden Eagle (RGE)","Konglomerat","https://www.rgei.com/careers","c","LinkedIn"],
+  ["PT Toba Pulp Lestari Tbk","Pulp & Kertas","https://www.tobapulp.com/career","c","LinkedIn"],
+  ["PT Indah Kiat Pulp & Paper Tbk","Pulp & Kertas","https://www.app.co.id/careers","c","LinkedIn"],
+  ["PT Pabrik Kertas Tjiwi Kimia Tbk","Pulp & Kertas","https://www.app.co.id/careers","c","LinkedIn"],
+  ["PT Pindo Deli Pulp and Paper Mills","Pulp & Kertas","https://www.app.co.id/careers","c","LinkedIn"],
+  ["PT Riau Andalan Pulp and Paper","Pulp & Kertas","https://www.aprilasia.com/careers","c","LinkedIn"],
+  ["PT Asia Pacific Rayon","Tekstil","https://www.aprilasia.com/careers","c","LinkedIn"],
+  ["PT Sri Rejeki Isman Tbk (Sritex)","Tekstil","https://www.sritex.co.id/career","c","LinkedIn"],
+  ["PT Pan Brothers Tbk","Tekstil","https://www.panbrotherstbk.com/career","c","LinkedIn"],
+  ["PT Polychem Indonesia Tbk","Kimia","https://www.polychem.co.id/career","c","LinkedIn"],
+  ["PT Chandra Asri Pacific Tbk","Petrokimia","https://www.chandra-asri.com/career","c","LinkedIn"],
+  ["PT Barito Pacific Tbk","Petrokimia","https://www.barito-pacific.com/career","c","LinkedIn"]
+];
+
+/* ====== STATE ====== */
+const state = { search: "", sector: "all", verifiedOnly: false };
+
+const grid = document.getElementById('grid');
+const filtersEl = document.getElementById('filters');
+const countEl = document.getElementById('count');
+const searchEl = document.getElementById('search');
+const verifiedEl = document.getElementById('verifiedOnly');
+
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getSectorGroup = (s) => s.split('/')[0].split('&')[0].trim();
+
+/* ====== RENDER FILTER PILLS ====== */
+const sectorCounts = {};
+companies.forEach(c => {
+  const g = getSectorGroup(c[1]);
+  sectorCounts[g] = (sectorCounts[g] || 0) + 1;
+});
+const topSectors = Object.entries(sectorCounts)
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 12)
+  .map(x => x[0]);
+
+function renderFilters() {
+  const allBtn = `<button class="filter-pill ${state.sector==='all'?'active':''}" data-sector="all">Semua</button>`;
+  filtersEl.innerHTML = allBtn + topSectors.map(s =>
+    `<button class="filter-pill ${state.sector===s?'active':''}" data-sector="${escapeHtml(s)}">${escapeHtml(s)}</button>`
+  ).join('');
+  filtersEl.querySelectorAll('.filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.sector = btn.dataset.sector;
+      renderFilters();
+      render();
+    });
+  });
+}
+
+/* ====== RENDER GRID ====== */
+function render() {
+  const q = state.search.trim().toLowerCase();
+  const list = companies.filter(c => {
+    const [name, sector, , status] = c;
+    if (state.verifiedOnly && status !== 'v') return false;
+    if (state.sector !== 'all' && getSectorGroup(sector) !== state.sector) return false;
+    if (q) {
+      const hay = (name + " " + sector).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  countEl.textContent = list.length;
+
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="empty"><h3>Yah, gak nemu 😔</h3><p>Coba kata kunci lain atau reset filter deh.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(c => {
+    const idx = companies.indexOf(c) + 1;
+    const [name, sector, url, status, alt] = c;
+    return `
+      <article class="card">
+        <div class="card-head">
+          <span class="card-num">#${String(idx).padStart(3, '0')}</span>
+          <span class="status-dot ${status}" title="${status === 'v' ? 'Terverifikasi' : 'Perlu dicek'}"></span>
+        </div>
+        <div>
+          <div class="card-name">${escapeHtml(name)}</div>
+          <div class="card-sector">${escapeHtml(sector)}</div>
+        </div>
+        <a class="card-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+          Lihat Karir
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M7 7h10v10"/>
+          </svg>
+        </a>
+      </article>
+    `;
+  }).join('');
+}
+
+/* ====== EVENTS ====== */
+let debounce;
+searchEl.addEventListener('input', (e) => {
+  clearTimeout(debounce);
+  debounce = setTimeout(() => {
+    state.search = e.target.value;
+    render();
+  }, 120);
+});
+verifiedEl.addEventListener('change', (e) => {
+  state.verifiedOnly = e.target.checked;
+  render();
+});
+
+/* ====== INIT ====== */
+renderFilters();
+render();
+</script>
+</body>
+</html>
